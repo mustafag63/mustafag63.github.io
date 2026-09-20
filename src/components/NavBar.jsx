@@ -3,9 +3,9 @@ import { NavLink } from "react-router-dom";
 import { useLanguage } from "../i18n/LanguageContext.jsx";
 
 const LANGS = [
-  { code: "en", label: "EN", name: "English" },
-  { code: "fr", label: "FR", name: "Français" },
-  { code: "tr", label: "TR", name: "Türkçe" },
+  { code: "en", flag: "🇬🇧", label: "EN", name: "English" },
+  { code: "fr", flag: "🇫🇷", label: "FR", name: "Français" },
+  { code: "tr", flag: "🇹🇷", label: "TR", name: "Türkçe" },
 ];
 
 function navClass({ isActive }) {
@@ -61,7 +61,7 @@ export default function NavBar() {
               className="flex items-center gap-1"
               aria-label="Language switcher"
             >
-              {LANGS.map(({ code, label, name }) => (
+              {LANGS.map(({ code, flag, label, name }) => (
                 <button
                   key={code}
                   type="button"
@@ -70,14 +70,15 @@ export default function NavBar() {
                   aria-label={name}
                   title={name}
                   className={[
-                    "flex items-center justify-center rounded-sm border font-mono leading-none",
-                    "h-7 px-1.5 text-[11px] md:h-8 md:px-2 md:text-xs",
+                    "flex items-center justify-center gap-0.5 rounded-sm border font-mono leading-none",
+                    "h-7 px-1 text-[10px] md:h-8 md:px-2 md:text-xs",
                     lang === code
                       ? "border-teal bg-teal-soft text-ink"
                       : "border-transparent text-muted hover:text-ink hover:border-hairline",
                   ].join(" ")}
                 >
-                  {label}
+                  <span aria-hidden="true">{flag}</span>
+                  <span>{label}</span>
                 </button>
               ))}
             </div>
