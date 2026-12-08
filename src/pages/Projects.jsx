@@ -8,7 +8,7 @@ import { container } from "../lib/site.js";
 // so a colon deep inside a sentence is left alone.
 function Bullet({ text }) {
   const idx = text.indexOf(":");
-  if (idx > 0 && idx <= 70) {
+  if (idx > 0 && idx <= 80) {
     return (
       <>
         <span className="font-medium text-ink">{text.slice(0, idx + 1)}</span>
