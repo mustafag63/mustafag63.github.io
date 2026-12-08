@@ -44,7 +44,7 @@ const content = {
     hero: {
       name: "Mustafa Gocmen",
       kicker: "AI + Cybersecurity",
-      headline: "Securing AI and building AI agents for security",
+      headline: "AI Security and AI Agents for Security",
       positioning:
         "Computer Engineering student. I build LLM-based security agents and treat them as an attack surface too.",
       ctaProjects: "View projects",
@@ -73,7 +73,7 @@ const content = {
           text: "Deep-learning intrusion detection trained on my own lab traffic and validated with multi-seed experiments.",
         },
         {
-          title: "Securing AI",
+          title: "AI security",
           text: "Treating agents as an attack surface: prompt injection, tool permissions and human-in-the-loop control.",
         },
       ],
@@ -239,7 +239,7 @@ const content = {
     hero: {
       name: "Mustafa Gocmen",
       kicker: "IA + Cybersécurité",
-      headline: "Sécuriser l'IA et créer des agents d'IA pour la sécurité",
+      headline: "Sécurité de l'IA et agents d'IA pour la sécurité",
       positioning:
         "Étudiant en génie informatique. Je développe des agents de sécurité basés sur des LLM et je les traite aussi comme une surface d'attaque.",
       ctaProjects: "Voir les projets",
@@ -267,7 +267,7 @@ const content = {
           text: "Une détection d'intrusion par deep learning, entraînée sur le trafic de mon propre lab et validée par des expériences multi-seed.",
         },
         {
-          title: "Sécuriser l'IA",
+          title: "Sécurité de l'IA",
           text: "Traiter les agents comme une surface d'attaque\u00a0: prompt injection, permissions des outils et contrôle human-in-the-loop.",
         },
       ],
@@ -433,7 +433,7 @@ const content = {
     hero: {
       name: "Mustafa Gocmen",
       kicker: "Yapay Zekâ + Siber Güvenlik",
-      headline: "Yapay zekâyı güvenli kılmak ve güvenlik için yapay zekâ ajanları geliştirmek",
+      headline: "Yapay Zekâ Güvenliği ve Güvenlik için Yapay Zekâ Ajanları",
       positioning:
         "Bilgisayar mühendisliği öğrencisiyim. LLM tabanlı güvenlik ajanları geliştiriyor ve onları da bir saldırı yüzeyi olarak ele alıyorum.",
       ctaProjects: "Projeleri gör",
@@ -461,7 +461,7 @@ const content = {
           text: "Kendi laboratuvarımın trafiğiyle eğitilen ve çoklu seed deneyleriyle doğrulanan derin öğrenme tabanlı saldırı tespiti.",
         },
         {
-          title: "Yapay zekâyı güvenli kılmak",
+          title: "Yapay zekâ güvenliği",
           text: "Ajanları bir saldırı yüzeyi olarak ele almak: prompt injection, araç izinleri ve human-in-the-loop kontrol.",
         },
       ],
