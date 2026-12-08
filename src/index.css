@@ -1,19 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --font-heading: "Space Grotesk", sans-serif;
-  --font-body: "IBM Plex Serif", serif;
-  --font-mono: "IBM Plex Mono", monospace;
+  --color-bg: #f6f4ef;
+  --color-surface: #efece5;
+  --color-ink: #1a1a1a;
+  --color-muted: #6b6760;
+  --color-hairline: #d9d5cc;
+  --color-accent: #b4441c;
 
-  --color-bg: #0d1117;
-  --color-surface: #161b22;
-  --color-ink: #e6edf3;
-  --color-muted: #8b949e;
-  --color-hairline: #2a313c;
-  --color-teal: #4fd1c5;
-  --color-teal-soft: #122e2b;
-  --color-amber: #f0b429;
-  --color-amber-soft: #3a2a12;
+  --font-heading: "Fraunces", Georgia, serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 
 html {
@@ -27,14 +24,13 @@ body {
 }
 
 ::selection {
-  background: var(--color-teal);
+  background: var(--color-accent);
   color: var(--color-bg);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-teal);
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
-  border-radius: 1px;
 }
 
 @media (prefers-reduced-motion: reduce) {
