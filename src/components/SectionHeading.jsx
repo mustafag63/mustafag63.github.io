@@ -1,9 +1,11 @@
-export default function SectionHeading({ index, title }) {
+// Small uppercase eyebrow used as the section's <h2>.
+export default function SectionHeading({ children, id }) {
   return (
-    <div className="flex items-baseline gap-3 mb-6">
-      <span className="font-mono text-xs text-muted">{index}</span>
-      <h2 className="font-heading text-xl font-semibold text-ink">{title}</h2>
-      <span className="flex-1 border-t border-hairline ml-2" aria-hidden="true" />
-    </div>
+    <h2
+      id={id}
+      className="mb-6 text-xs font-medium uppercase tracking-[0.12em] text-muted"
+    >
+      {children}
+    </h2>
   );
 }

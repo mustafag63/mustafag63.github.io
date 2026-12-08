@@ -1,51 +1,50 @@
-import { useLanguage } from "../i18n/LanguageContext.jsx";
-import SectionHeading from "../components/SectionHeading.jsx";
-
-const EMAIL = "mustafagocmen6363@gmail.com";
-const LINKEDIN = "linkedin.com/in/mustafa-gocmen-6a4387337";
-const GITHUB = "github.com/mustafag63";
+import { useLanguage } from "../i18n/useLanguage.js";
+import ExternalLink from "../components/ExternalLink.jsx";
+import { EMAIL, GITHUB, LINKEDIN, container, cvFileName, cvHref, linkClass } from "../lib/site.js";
 
 export default function Contact() {
   const { t, lang } = useLanguage();
   const c = t.contact;
 
-  const cvHref = `/cv/CV-Mustafa-${lang.toUpperCase()}.pdf`;
-
   const rows = [
-    { label: c.emailLabel, value: EMAIL, href: `mailto:${EMAIL}` },
-    { label: c.linkedinLabel, value: LINKEDIN, href: `https://${LINKEDIN}` },
-    { label: c.githubLabel, value: GITHUB, href: `https://${GITHUB}` },
+    {
+      label: c.emailLabel,
+      value: (
+        <a href={`mailto:${EMAIL}`} className={linkClass}>
+          {EMAIL}
+        </a>
+      ),
+    },
+    { label: c.linkedinLabel, value: <ExternalLink href={`https://${LINKEDIN}`}>{LINKEDIN}</ExternalLink> },
+    { label: c.githubLabel, value: <ExternalLink href={`https://${GITHUB}`}>{GITHUB}</ExternalLink> },
     {
       label: c.cvLabel,
-      value: c.cvValue,
-      href: cvHref,
-      download: `CV-Mustafa-Gocmen-${lang.toUpperCase()}.pdf`,
+      value: (
+        <a href={cvHref(lang)} download={cvFileName(lang)} className={linkClass}>
+          {c.cvValue}
+        </a>
+      ),
     },
   ];
 
   return (
-    <div className="mx-auto max-w-4xl px-6 py-14">
-      <SectionHeading index="00" title={c.eyebrow} />
-      <p className="text-ink max-w-xl mb-10 leading-relaxed">{c.lead}</p>
+    <div className={`${container} pt-14`}>
+      <h1 className="mb-6 font-heading text-4xl text-ink md:text-5xl">{c.eyebrow}</h1>
+      <p className="mb-10 max-w-xl text-lg leading-relaxed text-ink">{c.lead}</p>
 
-      <ul className="max-w-xl">
+      <dl className="border-t border-hairline">
         {rows.map((r) => (
-          <li key={r.label} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-4 border-b border-hairline last:border-b-0">
-            <span className="font-mono text-[11px] uppercase tracking-wide text-muted w-20 shrink-0">
+          <div
+            key={r.label}
+            className="grid gap-1 border-b border-hairline py-4 sm:grid-cols-[9rem_1fr] sm:gap-6"
+          >
+            <dt className="pt-[3px] text-xs font-medium uppercase tracking-[0.12em] text-muted">
               {r.label}
-            </span>
-            <a
-              href={r.href}
-              download={r.download}
-              target={r.href.startsWith("http") ? "_blank" : undefined}
-              rel={r.href.startsWith("http") ? "noopener noreferrer" : undefined}
-              className="font-mono text-sm text-teal hover:underline"
-            >
-              {r.value}
-            </a>
-          </li>
+            </dt>
+            <dd className="min-w-0 break-words">{r.value}</dd>
+          </div>
         ))}
-      </ul>
+      </dl>
     </div>
   );
 }

@@ -1,81 +1,89 @@
-import { useLanguage } from "../i18n/LanguageContext.jsx";
+import { useLanguage } from "../i18n/useLanguage.js";
 import SectionHeading from "../components/SectionHeading.jsx";
+import Tag from "../components/Tag.jsx";
+import { container } from "../lib/site.js";
 
 export default function About() {
   const { t } = useLanguage();
   const a = t.about;
 
   return (
-    <div className="mx-auto max-w-4xl px-6 py-14">
-      {/* About */}
-      <section className="pb-12 border-b border-hairline">
-        <SectionHeading index="00" title={a.eyebrow} />
-        <p className="text-ink leading-relaxed max-w-2xl">{a.body}</p>
-      </section>
+    <div className={`${container} pt-14`}>
+      <h1 className="mb-8 font-heading text-4xl text-ink md:text-5xl">{a.eyebrow}</h1>
+      <p className="pb-14 text-lg leading-relaxed text-ink">{a.body}</p>
 
       {/* Experience */}
-      <section className="py-12 border-b border-hairline">
-        <SectionHeading index="01" title={a.experienceEyebrow} />
+      <section className="border-t border-hairline py-14" aria-labelledby="experience">
+        <SectionHeading id="experience">{a.experienceEyebrow}</SectionHeading>
 
-        <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
-          <h3 className="font-heading text-lg font-medium text-ink">{a.role}</h3>
+        <div className="mb-1 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h3 className="font-heading text-2xl text-ink">{a.role}</h3>
           <span className="font-mono text-xs text-muted">{a.dateRange}</span>
         </div>
-        <p className="text-muted text-sm mb-1">{a.org}</p>
-        <p className="text-muted text-sm mb-6">{a.supervisor}</p>
+        <p className="text-ink">{a.org}</p>
+        <p className="mb-6 text-sm text-muted">{a.supervisor}</p>
 
-        <ul className="space-y-2.5 mb-8">
+        <ul className="mb-10 space-y-3">
           {a.items.map((item, i) => (
-            <li key={i} className="flex gap-2 text-ink leading-relaxed max-w-2xl">
-              <span className="text-teal shrink-0">›</span>
+            <li key={i} className="flex gap-3 leading-relaxed text-ink">
+              <span aria-hidden="true" className="shrink-0 text-muted">—</span>
               <span>{item}</span>
             </li>
           ))}
         </ul>
 
-        <blockquote className="border-l-2 border-amber bg-surface px-5 py-4 max-w-2xl">
-          <p className="text-ink italic leading-relaxed">{a.quote}</p>
-          <cite className="block mt-3 font-mono text-xs text-muted not-italic">
-            {a.quoteCite}
-          </cite>
-        </blockquote>
+        <figure className="border-l-2 border-accent pl-5">
+          <blockquote className="font-heading text-lg italic leading-relaxed text-ink">
+            {a.quote}
+          </blockquote>
+          <figcaption className="mt-3 text-sm text-muted">{a.quoteCite}</figcaption>
+        </figure>
       </section>
 
       {/* Skills */}
-      <section className="py-12 border-b border-hairline">
-        <SectionHeading index="02" title={a.skillsEyebrow} />
-        <div className="grid sm:grid-cols-2 gap-x-10 gap-y-6">
-          {a.skills.map((cat, i) => (
-            <div key={i}>
-              <h4 className="font-mono text-xs uppercase tracking-wide text-muted mb-1.5">
-                {cat.title}
-              </h4>
-              <p className="text-ink text-sm">{cat.items}</p>
+      <section className="border-t border-hairline py-14" aria-labelledby="skills">
+        <SectionHeading id="skills">{a.skillsEyebrow}</SectionHeading>
+        <dl className="border-t border-hairline">
+          {a.skills.map((s) => (
+            <div
+              key={s.title}
+              className="grid gap-1 border-b border-hairline py-3 sm:grid-cols-[11rem_1fr] sm:gap-6"
+            >
+              <dt className="text-sm font-medium text-ink">{s.title}</dt>
+              <dd className="text-sm leading-relaxed text-muted">{s.items}</dd>
             </div>
           ))}
-        </div>
+        </dl>
       </section>
 
-      {/* Certifications & Education */}
-      <section className="pt-12">
-        <SectionHeading index="03" title={a.eduEyebrow} />
-
-        <ul className="mb-8">
-          {a.certs.map((c, i) => (
+      {/* Certifications */}
+      <section className="border-t border-hairline py-14" aria-labelledby="certifications">
+        <SectionHeading id="certifications">{a.certsEyebrow}</SectionHeading>
+        <ul className="border-t border-hairline">
+          {a.certs.map((c) => (
             <li
-              key={i}
-              className="flex flex-wrap justify-between gap-2 py-2.5 border-b border-hairline text-sm"
+              key={c.name}
+              className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-hairline py-3"
             >
-              <span className="text-ink">{c.name}</span>
-              <span className="font-mono text-xs text-muted">{c.issuer}</span>
+              <span className="text-ink">
+                {c.name}
+                {c.status && (
+                  <span className="ml-3">
+                    <Tag wip>{c.status}</Tag>
+                  </span>
+                )}
+              </span>
+              <span className="text-sm text-muted">{c.issuer}</span>
             </li>
           ))}
         </ul>
+      </section>
 
-        <div>
-          <p className="font-heading text-base font-medium text-ink">{a.degree}</p>
-          <p className="text-muted text-sm mt-1">{a.eduMeta}</p>
-        </div>
+      {/* Education */}
+      <section className="border-t border-hairline pt-14" aria-labelledby="education">
+        <SectionHeading id="education">{a.eduEyebrow}</SectionHeading>
+        <h3 className="font-heading text-2xl text-ink">{a.degree}</h3>
+        <p className="mt-1 text-sm text-muted">{a.eduMeta}</p>
       </section>
     </div>
   );

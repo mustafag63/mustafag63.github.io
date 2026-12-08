@@ -1,97 +1,101 @@
-import { useLanguage } from "../i18n/LanguageContext.jsx";
-import Tag from "../components/Tag.jsx";
+import { useLanguage } from "../i18n/useLanguage.js";
 import SectionHeading from "../components/SectionHeading.jsx";
+import Tag from "../components/Tag.jsx";
+import ExternalLink from "../components/ExternalLink.jsx";
+import { container } from "../lib/site.js";
+
+// "Lead-in: rest" → lead-in rendered at weight 500. Only short lead-ins count,
+// so a colon deep inside a sentence is left alone.
+function Bullet({ text }) {
+  const idx = text.indexOf(":");
+  if (idx > 0 && idx <= 70) {
+    return (
+      <>
+        <span className="font-medium text-ink">{text.slice(0, idx + 1)}</span>
+        {text.slice(idx + 1)}
+      </>
+    );
+  }
+  return text;
+}
+
+function Links({ links }) {
+  if (!links || links.length === 0) return null;
+  return (
+    <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+      {links.map((l) => (
+        <ExternalLink key={l.url} href={l.url}>
+          {l.label}
+        </ExternalLink>
+      ))}
+    </div>
+  );
+}
 
 export default function Projects() {
   const { t, projects } = useLanguage();
+  const other = t.projects.otherWork;
 
   return (
-    <div className="mx-auto max-w-4xl px-6 py-14">
-      <SectionHeading index="00" title={t.projects.eyebrow} />
+    <div className={`${container} pt-14`}>
+      <h1 className="mb-10 font-heading text-4xl text-ink md:text-5xl">{t.projects.eyebrow}</h1>
 
-      <ol className="space-y-0">
-        {projects.map((p, i) => (
-          <li key={p.id} className="border-b border-hairline py-7 first:pt-0 last:border-b-0">
-            <div className="flex items-baseline gap-3">
-              <span className="font-mono text-xs text-muted w-6 shrink-0">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <div className="flex-1 min-w-0">
-                <div className="flex flex-wrap items-center gap-3 mb-2">
-                  <h3 className="font-heading text-lg font-medium text-ink">{p.title}</h3>
-                  <Tag type={p.tagType}>{p.tag}</Tag>
-                </div>
+      <div className="border-t border-hairline">
+        {projects.map((p) => (
+          <article
+            key={p.id}
+            id={p.id}
+            aria-labelledby={`${p.id}-title`}
+            className="scroll-mt-20 border-b border-hairline py-12"
+          >
+            {p.tag && (
+              <p className="mb-3">
+                <Tag wip={p.wip}>{p.tag}</Tag>
+              </p>
+            )}
+            <h2 id={`${p.id}-title`} className="mb-4 font-heading text-2xl leading-snug text-ink md:text-[28px]">
+              {p.title}
+            </h2>
+            <p className="mb-6 leading-relaxed text-ink">{p.description}</p>
 
-                {p.stack && (
-                  <p className="font-mono text-xs text-muted mb-3">{p.stack}</p>
-                )}
+            {p.bullets.length > 0 && (
+              <ul className="mb-6 space-y-3">
+                {p.bullets.map((b, i) => (
+                  <li key={i} className="flex gap-3 leading-relaxed text-muted">
+                    <span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 shrink-0 bg-accent" />
+                    <span>
+                      <Bullet text={b} />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
 
-                {p.description && (
-                  <p className="text-ink leading-relaxed max-w-2xl">{p.description}</p>
-                )}
+            <p className="mb-4 font-mono text-xs leading-relaxed text-muted">{p.stack}</p>
 
-                {p.bullets && p.bullets.length > 0 && (
-                  <ul className="mt-3 space-y-1.5">
-                    {p.bullets.map((b, bi) => (
-                      <li key={bi} className="flex gap-2 text-muted leading-relaxed max-w-2xl">
-                        <span className="text-teal shrink-0">–</span>
-                        <span>{b}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-
-                {(p.repoUrl || p.siteUrl) && (
-                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-4">
-                    {p.repoUrl && (
-                      <a
-                        href={p.repoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 font-mono text-xs text-teal hover:underline"
-                      >
-                        <svg
-                          width="14"
-                          height="14"
-                          viewBox="0 0 16 16"
-                          fill="currentColor"
-                          aria-hidden="true"
-                        >
-                          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
-                        </svg>
-                        GitHub ↗
-                      </a>
-                    )}
-
-                    {p.siteUrl && (
-                      <a
-                        href={p.siteUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 font-mono text-xs text-teal hover:underline"
-                      >
-                        <svg
-                          width="14"
-                          height="14"
-                          viewBox="0 0 16 16"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="1.3"
-                          aria-hidden="true"
-                        >
-                          <circle cx="8" cy="8" r="6.5" />
-                          <path d="M1.5 8h13M8 1.5c1.8 1.8 2.8 4.2 2.8 6.5s-1 4.7-2.8 6.5c-1.8-1.8-2.8-4.2-2.8-6.5S6.2 3.3 8 1.5Z" />
-                        </svg>
-                        arfhewallet.dev ↗
-                      </a>
-                    )}
-                  </div>
-                )}
-              </div>
-            </div>
-          </li>
+            <Links links={p.links} />
+            {p.note && <p className="text-sm text-muted">{p.note}</p>}
+          </article>
         ))}
-      </ol>
+      </div>
+
+      {/* Other work */}
+      <section className="pt-14" aria-labelledby="other-work">
+        <SectionHeading id="other-work">{other.eyebrow}</SectionHeading>
+        <p className="-mt-3 mb-6 text-sm text-muted">{other.note}</p>
+        <ul className="border-t border-hairline">
+          {other.items.map((o) => (
+            <li key={o.name} className="border-b border-hairline py-5">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                <h3 className="font-heading text-lg text-ink">{o.name}</h3>
+                <Links links={o.links} />
+              </div>
+              <p className="mt-1 text-sm leading-relaxed text-muted">{o.description}</p>
+              {o.stack && <p className="mt-2 font-mono text-xs text-muted">{o.stack}</p>}
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }

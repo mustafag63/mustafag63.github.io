@@ -1,11 +1,12 @@
-import { useLanguage } from "../i18n/LanguageContext.jsx";
+import { useLanguage } from "../i18n/useLanguage.js";
+import { container } from "../lib/site.js";
 
 export default function Footer() {
   const { t } = useLanguage();
   return (
-    <footer className="border-t border-hairline mt-16">
-      <div className="mx-auto max-w-4xl px-6 py-8">
-        <p className="font-mono text-xs text-muted">{t.footer}</p>
+    <footer className="mt-20 border-t border-hairline">
+      <div className={`${container} py-6`}>
+        <p className="text-xs text-muted">{t.footer}</p>
       </div>
     </footer>
   );

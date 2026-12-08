@@ -304,7 +304,6 @@ const content = {
     },
     projects: {
       eyebrow: "Projets",
-      tagLabels: { amber: "Développement actif", teal: "" },
       list: [
         {
           tag: "Développement actif",
@@ -454,7 +453,6 @@ const content = {
     },
     projects: {
       eyebrow: "Projeler",
-      tagLabels: { amber: "Aktif Geliştirme", teal: "" },
       list: [
         {
           tag: "Aktif Geliştirme",
