@@ -46,7 +46,7 @@ const content = {
       kicker: "AI + Cybersecurity",
       headline: "Securing AI and building AI agents for security",
       positioning:
-        "Computer Engineering student at Abdullah Gül University. I build LLM-based security agents and treat them as an attack surface too.",
+        "Computer Engineering student. I build LLM-based security agents and treat them as an attack surface too.",
       ctaProjects: "View projects",
       ctaCv: "Download CV",
       ctaContact: "Contact",
@@ -88,7 +88,7 @@ const content = {
     },
     about: {
       eyebrow: "About",
-      body: "I'm a Computer Engineering student at Abdullah Gül University working where AI and security meet. I build LLM-based agents for security work: an AI SOC analyst agent, a deep-learning intrusion detection system, and multi-agent evaluation pipelines. I also treat those agents as an attack surface in their own right, so prompt injection, tool misuse and human-in-the-loop control are part of the design from day one, not an afterthought. I learn by building real systems on my own hardware and measuring honestly how they behave.",
+      body: "I'm a Computer Engineering student working where AI and security meet. I build LLM-based agents for security work: an AI SOC analyst agent, a deep-learning intrusion detection system, and multi-agent evaluation pipelines. I also treat those agents as an attack surface in their own right, so prompt injection, tool misuse and human-in-the-loop control are part of the design from day one, not an afterthought. I learn by building real systems on my own hardware and measuring honestly how they behave.",
       experienceEyebrow: "Experience",
       role: "Research Intern",
       org: "LIMOS-CNRS, Université Clermont Auvergne",
