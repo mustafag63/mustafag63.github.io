@@ -38,7 +38,7 @@ export default function Projects() {
 
   return (
     <div className={`${container} pt-14`}>
-      <h1 className="mb-10 font-heading text-4xl text-ink md:text-5xl">{t.projects.eyebrow}</h1>
+      <h1 className="mb-10 text-balance font-heading text-4xl text-ink md:text-5xl">{t.projects.eyebrow}</h1>
 
       <div className="border-t border-hairline">
         {projects.map((p) => (
@@ -53,7 +53,7 @@ export default function Projects() {
                 <Tag wip={p.wip}>{p.tag}</Tag>
               </p>
             )}
-            <h2 id={`${p.id}-title`} className="mb-4 font-heading text-2xl leading-snug text-ink md:text-[28px]">
+            <h2 id={`${p.id}-title`} className="mb-4 text-balance font-heading text-2xl leading-snug text-ink md:text-[28px]">
               {p.title}
             </h2>
             <p className="mb-6 leading-relaxed text-ink">{p.description}</p>

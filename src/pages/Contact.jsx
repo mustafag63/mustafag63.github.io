@@ -29,7 +29,7 @@ export default function Contact() {
 
   return (
     <div className={`${container} pt-14`}>
-      <h1 className="mb-6 font-heading text-4xl text-ink md:text-5xl">{c.eyebrow}</h1>
+      <h1 className="mb-6 text-balance font-heading text-4xl text-ink md:text-5xl">{c.eyebrow}</h1>
       <p className="mb-10 max-w-xl text-lg leading-relaxed text-ink">{c.lead}</p>
 
       <dl className="border-t border-hairline">

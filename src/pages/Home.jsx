@@ -24,7 +24,7 @@ export default function Home() {
             <p className="mb-5 text-xs font-medium uppercase tracking-[0.12em] text-accent">
               {t.hero.kicker}
             </p>
-            <h1 className="mb-6 font-heading text-[32px] leading-[1.15] tracking-[-0.01em] text-ink md:text-[48px] md:leading-[1.08]">
+            <h1 className="mb-6 text-balance font-heading text-[32px] leading-[1.15] tracking-[-0.01em] text-ink md:text-[48px] md:leading-[1.08]">
               {t.hero.headline}
             </h1>
             <p className="mb-8 max-w-xl leading-relaxed text-muted">{t.hero.positioning}</p>

@@ -9,7 +9,7 @@ export default function About() {
 
   return (
     <div className={`${container} pt-14`}>
-      <h1 className="mb-8 font-heading text-4xl text-ink md:text-5xl">{a.eyebrow}</h1>
+      <h1 className="mb-8 text-balance font-heading text-4xl text-ink md:text-5xl">{a.eyebrow}</h1>
       <p className="pb-14 text-lg leading-relaxed text-ink">{a.body}</p>
 
       {/* Experience */}

@@ -3,7 +3,7 @@ export default function SectionHeading({ children, id }) {
   return (
     <h2
       id={id}
-      className="mb-6 text-xs font-medium uppercase tracking-[0.12em] text-muted"
+      className="mb-6 text-balance text-xs font-medium uppercase tracking-[0.12em] text-muted"
     >
       {children}
     </h2>
