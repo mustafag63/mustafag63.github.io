@@ -1,208 +1,230 @@
 // Central content store for all three languages. Every page reads from here.
 // Structure is nested by section so components can destructure directly.
 
+// Language-agnostic project metadata. Order here is the display order.
+// Localized fields (title, tag, description, bullets, note) live in each
+// locale's projects.list and are matched by id in getProjects().
+// wip: true marks a project as in development (status tag gets the accent color).
 const projectsBase = [
   {
-    id: "aida",
-    title: "AIDA — Autonomous Pentesting Agent",
-    tagType: "amber",
-    stack: null,
-    repoUrl: null,
-  },
-  {
-    id: "agent-jury",
-    title: "Agent_Jury — Multi-Agent AI System",
-    tagType: "teal",
-    stack: "Python · Docker · OpenAI API · Solidity",
-    repoUrl: "https://github.com/mustafag63/Agent_Jury",
+    id: "argus",
+    wip: true,
+    stack: "Python · LangGraph · LLMs · Vector DB / RAG · Docker",
+    links: [],
   },
   {
     id: "dl-nids",
-    title: "DL-Based-NIDS — Deep Learning Network Intrusion Detection",
-    tagType: "teal",
-    stack: null,
-    repoUrl: "https://github.com/mustafag63/DL-Based-NIDS",
+    wip: false,
+    stack: "Python · TensorFlow/Keras · scikit-learn · Zeek · nmap · Locust · Selenium",
+    links: [{ label: "GitHub", url: "https://github.com/mustafag63/DL-Based-NIDS" }],
   },
   {
-    id: "arfhe",
-    title: "Arfhe Wallet",
-    tagType: "teal",
-    stack: null,
-    repoUrl: null,
-    siteUrl: "https://www.arfhewallet.dev",
+    id: "agent-jury",
+    wip: false,
+    stack: "Node.js · Express · Next.js · LLM agents · Docker · GitHub Actions",
+    links: [{ label: "GitHub", url: "https://github.com/mustafag63/Agent_Jury" }],
   },
   {
-    id: "flaneur",
-    title: "Flaneur Bakes — Café Management System",
-    tagType: "teal",
-    stack: "Python (Flask) · SQLite · pywebview",
-    repoUrl: "https://github.com/mustafag63/Flaneur-Stok_Takibi",
+    id: "arfio",
+    wip: false,
+    stack: "LLM agents · Tool calling · Ollama · Cloudflare Workers · D1 · KV",
+    links: [{ label: "arfhewallet.dev", url: "https://www.arfhewallet.dev" }],
   },
   {
-    id: "mixapark",
-    title: "Mixapark — Business Website",
-    tagType: "teal",
-    stack: null,
-    repoUrl: "https://github.com/mustafag63/Mixapark_Web",
-  },
-  {
-    id: "laserzone",
-    title: "LaserZone — Reservation System",
-    tagType: "teal",
-    stack: null,
-    repoUrl: "https://github.com/mustafag63/LaserZone",
-  },
-  {
-    id: "vr-launcher",
-    title: "VR Game Launcher",
-    tagType: "teal",
-    stack: "Electron.js",
-    repoUrl: "https://github.com/mustafag63/VR-Oyun-Baslatici",
+    id: "aida",
+    wip: true,
+    stack: "Docker · Ollama · LiteLLM · MCP · iptables · Raspberry Pi · DVWA",
+    links: [],
   },
 ];
 
 const content = {
   en: {
-    nav: { home: "~/home", projects: "~/projects", about: "~/about", contact: "~/contact" },
+    nav: { home: "Home", projects: "Projects", about: "About", contact: "Contact" },
     hero: {
-      kicker: "Computer Engineering",
       name: "Mustafa Gocmen",
-      taglineAi: "AI",
-      taglinePlus: "+",
-      taglineSec: "Cybersecurity",
+      kicker: "AI + Cybersecurity",
+      headline: "Securing AI and building AI agents for security",
       positioning:
-        "Computer Engineering student building LLM/agent systems applied to cybersecurity, and researching the security of AI systems themselves.",
-      ctaContact: "Get in touch",
-      stats: [
-        { value: "~0.92 AUC", label: "anomaly detection" },
-        { value: "9×20", label: "experiment matrix" },
+        "Computer Engineering student at Abdullah Gül University. I build LLM-based security agents and treat them as an attack surface too.",
+      ctaProjects: "View projects",
+      ctaCv: "Download CV",
+      ctaContact: "Contact",
+    },
+    now: {
+      eyebrow: "Now",
+      // kind is language-agnostic: "building" gets the accent color.
+      items: [
+        { kind: "building", label: "Building", text: "Argus, an LLM-based SOC analyst agent" },
+        { kind: "learning", label: "Learning", text: "HTB Academy: AI Red Teamer path" },
+        { kind: "learning", label: "Learning", text: "HTB Academy: Penetration Tester path" },
+        { kind: "dev", label: "In development", text: "AIDA, a self-hosted AI pentesting agent" },
       ],
-      bootLines: [
-        "[OK] loading profile mustafa-gocmen",
-        "[OK] domain = ai ∩ cybersecurity",
-        "[OK] model.vae.auc = 0.92",
-        "[OK] experiments = 9 levels × 20 seeds",
-        "[READY]",
+    },
+    focus: {
+      eyebrow: "Focus",
+      items: [
+        {
+          title: "LLM agents for security",
+          text: "Agents that do real security work, like triaging alerts and evaluating risk, built with tools, retrieval and human checkpoints.",
+        },
+        {
+          title: "ML for detection",
+          text: "Deep-learning intrusion detection trained on my own lab traffic and validated with multi-seed experiments.",
+        },
+        {
+          title: "Securing AI",
+          text: "Treating agents as an attack surface: prompt injection, tool permissions and human-in-the-loop control.",
+        },
       ],
     },
     home: {
-      experienceEyebrow: "Latest Experience",
+      projectsEyebrow: "Selected projects",
+      viewAll: "All projects →",
+      experienceEyebrow: "Experience",
       experienceLead:
-        "Research Intern at LIMOS-CNRS, Université Clermont Auvergne — building a deep learning-based network intrusion detection system.",
-      readMore: "Read the full entry →",
-      projectsEyebrow: "Selected Projects",
-      viewAll: "View all projects →",
+        "Research Intern at LIMOS-CNRS, Université Clermont Auvergne. Built a deep-learning network intrusion detection system end to end.",
+      readMore: "Read more →",
     },
     about: {
       eyebrow: "About",
-      body: "I am a Computer Engineering student at Abdullah Gül University, focused on the intersection of Artificial Intelligence and Cybersecurity. On one hand, I build RAG and agent-based systems on top of large language models and apply them to cybersecurity problems such as threat intelligence and log analysis; on the other, I'm interested in the security of AI systems themselves (adversarial attacks, model robustness). I closely follow developments in the field and put what I learn into practice through real projects rather than leaving it in theory.",
+      body: "I'm a Computer Engineering student at Abdullah Gül University working where AI and security meet. I build LLM-based agents for security work: an AI SOC analyst agent, a deep-learning intrusion detection system, and multi-agent evaluation pipelines. I also treat those agents as an attack surface in their own right, so prompt injection, tool misuse and human-in-the-loop control are part of the design from day one, not an afterthought. I learn by building real systems on my own hardware and measuring honestly how they behave.",
       experienceEyebrow: "Experience",
       role: "Research Intern",
       org: "LIMOS-CNRS, Université Clermont Auvergne",
       supervisor: "Supervisor: Prof. Gérard Chalhoub",
       dateRange: "Jun 2026 – Jul 2026",
       items: [
-        "Developed a deep learning-based Network Intrusion Detection System (NIDS): set up a three-machine testbed (traffic generator, Zeek sensor, attacker machine) and collected realistic traffic data.",
-        "Trained Dense Autoencoder and Variational Autoencoder (VAE) based anomaly detection models; the VAE model reached ~0.92 AUC across multi-seed tests.",
-        "Ran a comprehensive experiment series across 9 contamination levels × 20 seeds to measure model robustness.",
+        "Built a deep-learning network intrusion detection system end to end, from a 3-machine lab (traffic generator, Zeek sensor, attacker) to validated models.",
+        "Trained Dense and Variational Autoencoder anomaly detectors; the VAE reached 0.92 ± 0.015 test AUC across 20 seeds.",
+        "Engineered a concurrency feature that raised HTTP-flood recall from 2.6% to 95% (ROC-AUC 0.67 → 0.98).",
+        "Ran a 9 contamination levels × 20 seeds robustness study with bootstrap confidence intervals, and audited my own pipeline for leakage and confounds.",
       ],
       quote:
         "“Mustafa showed a great deal of technical and debugging autonomy... I believe he has all the qualities to succeed in this domain.”",
-      quoteCite: "— Prof. Gérard Chalhoub, LIMOS-CNRS",
+      quoteCite: "Prof. Gérard Chalhoub, LIMOS-CNRS",
       skillsEyebrow: "Skills",
       skills: [
-        { title: "Languages", items: "Python · Java · Solidity · Dart" },
-        { title: "Python Ecosystem", items: "NumPy · Pandas · PyTorch · TensorFlow · FastAPI" },
-        { title: "Cybersecurity", items: "NIDS · Zeek · Wireshark · tcpdump · SIEM · NIST CSF" },
-        { title: "AI / LLM", items: "RAG · LangChain · multi-provider LLM integration" },
-        { title: "DevOps & Tools", items: "Docker · Docker Compose · Git · GitHub · Linux CLI" },
-        { title: "Blockchain", items: "OpenZeppelin (UUPS) · ECDSA · smart contract integration" },
-        { title: "Other", items: "REST API design · JSON · Flutter (mobile)" },
+        { title: "Languages", items: "Python · JavaScript/TypeScript · Java" },
+        { title: "AI / LLM", items: "LLM agents · LangGraph · RAG · Ollama · LiteLLM" },
+        {
+          title: "Machine Learning",
+          items: "PyTorch · TensorFlow/Keras · scikit-learn · NumPy · Pandas · autoencoders/VAE",
+        },
+        { title: "Security", items: "NIDS · Zeek · Wireshark · tcpdump · DVWA · SIEM · NIST CSF" },
+        {
+          title: "Backend & DevOps",
+          items: "FastAPI · Express · SQLite · Docker · Docker Compose · Linux",
+        },
       ],
-      eduEyebrow: "Certifications & Education",
+      certsEyebrow: "Certifications",
       certs: [
         { name: "Google Cybersecurity Certificate", issuer: "Google" },
         { name: "Supervised Machine Learning", issuer: "IBM" },
         { name: "Unsupervised Machine Learning", issuer: "IBM" },
         { name: "Deep Learning & Neural Networks", issuer: "IBM" },
         { name: "DELF B2", issuer: "Diplôme d'Études en Langue Française" },
+        { name: "AI Red Teamer path", issuer: "HTB Academy", status: "In progress" },
+        { name: "Penetration Tester path", issuer: "HTB Academy", status: "In progress" },
       ],
+      eduEyebrow: "Education",
       degree: "B.Sc. Computer Engineering",
-      eduMeta: "Abdullah Gül University, Kayseri, Turkey — Oct 2023 – Present",
+      eduMeta: "Abdullah Gül University, Kayseri, Turkey · Oct 2023 – Present",
     },
     projects: {
       eyebrow: "Projects",
-      tagLabels: { amber: "Active Development", teal: "" },
       list: [
         {
-          tag: "Active Development",
+          id: "argus",
+          title: "Argus: AI SOC Analyst Agent",
+          tag: "In development",
           description:
-            "An LLM-powered pentesting agent running on an isolated local lab (Raspberry Pi + MacBook running Ollama, connected via a physical switch). The agent autonomously directs steps like network discovery and vulnerability scanning. Currently in active development.",
-          bullets: [],
+            "An LLM-based agent that takes on the repetitive first steps of a SOC analyst's work. It reads security logs and alerts, figures out what actually matters, enriches it with threat intelligence, maps it to MITRE ATT&CK and writes a clear incident report a human can act on.",
+          bullets: [
+            "Agentic workflow: a multi-step pipeline (triage → enrichment → verdict → report) built with LangGraph.",
+            "RAG-grounded decisions: the agent retrieves from a security knowledge base (ATT&CK techniques, detection rules, threat intel) instead of relying only on what the model remembers.",
+            "Secured by design: the agent is treated as an attack surface too. Log content is handled as untrusted input, tool access is limited, and high-impact decisions stay with a human.",
+            "Realistic lab: tested against attack traffic generated in my own isolated lab (Raspberry Pi + MacBook running a local LLM).",
+          ],
+          note: "Repo coming soon",
         },
         {
-          tag: "Hackathon — Monad Istanbul",
-          description: "",
+          id: "dl-nids",
+          title: "DL-Based-NIDS: Deep Learning Intrusion Detection",
+          tag: "Research · LIMOS-CNRS",
+          description:
+            "An anomaly-based network intrusion detection system built end-to-end during a CNRS research internship, from a physical lab and raw traffic capture to statistically validated models.",
           bullets: [
-            "Chains three LLM agents in sequence (Feasibility, Innovation, Risk) to evaluate and score technical proposals end-to-end.",
-            "Multi-provider fallback so the system keeps running if one LLM provider goes offline.",
-            "Packaged with Docker Compose.",
-            "Results stored on-chain via OpenZeppelin UUPS contracts, with ECDSA signature verification.",
-            "Baseline security: prompt injection detection, input sanitization, structured logging.",
+            "Own dataset, not a stale benchmark: a 3-machine lab (traffic generator, Zeek sensor, attacker) produced 36,705 labeled flows across 8 capture windows, with port scans, HTTP floods and Slowloris attacks.",
+            "Found and fixed a blind spot: the models missed HTTP floods almost entirely (2.6% recall). A new concurrency feature I engineered raised recall to 95% (ROC-AUC 0.67 → 0.98) at only +0.5 pt false-positive cost.",
+            "Robustness study: 9 contamination levels × 20 seeds with bootstrap confidence intervals. Even 1% attack traffic leaking into training data measurably degrades detection.",
+            "Rigor: caught and fixed my own test-set leakage, removed a confound in the evaluation, and explained VAE posterior collapse with PCA instead of tuning around it.",
           ],
         },
         {
-          tag: "Research / LIMOS-CNRS Internship",
+          id: "agent-jury",
+          title: "Agent_Jury: Multi-Agent AI Evaluation",
+          tag: "",
           description:
-            "A deep learning-based Network Intrusion Detection System built end-to-end during a CNRS research internship, from raw traffic capture to a validated anomaly detection model.",
+            "Three specialized LLM agents (Feasibility, Innovation, Risk & Ethics) independently evaluate a startup proposal. A weighted scoring and consensus step then produces a final verdict.",
           bullets: [
-            "Designed and deployed a three-machine testbed (traffic generator, Zeek sensor, attacker machine) to capture realistic, labeled network traffic instead of relying on stale public datasets.",
-            "Turned raw Zeek connection logs into structured feature vectors suitable for unsupervised anomaly detection.",
-            "Trained and compared Dense Autoencoder and Variational Autoencoder (VAE) models on benign-only traffic, flagging anomalies by reconstruction error; the VAE consistently outperformed the dense baseline, reaching ~0.92 AUC.",
-            "Stress-tested robustness with a 9×20 experiment matrix: 9 levels of label contamination (attack traffic leaking into the \"benign\" training set) × 20 random seeds, to measure how the model degrades under realistic, imperfect training conditions.",
+            "Hardened against its own inputs: prompt-injection sanitization, boundary-tagged prompts, and schema validation on every LLM output.",
+            "Reliability checks on the AI itself: dual-pass consistency testing, bias and uncertainty flags, and cross-agent consensus analysis.",
+            "Resilient: multi-provider LLM fallback with exponential backoff.",
+            "Production-minded: ECDSA-signed, tamper-evident verdicts, PII redaction and data retention, audit trail, rate limiting, Prometheus metrics, Docker and CI/CD.",
           ],
         },
         {
-          tag: "Blockchain / AI",
+          id: "arfio",
+          title: "Arfio: Secure AI Agent for a Privacy-First Wallet",
+          tag: "",
           description:
-            "The first FHE (Fully Homomorphic Encryption)-powered crypto wallet — a Chrome extension built by ArfDAO's core team, currently in developer preview on Ethereum, Arbitrum, and Base testnets.",
+            "The AI agent inside Arfhe Wallet, a privacy-first browser wallet built by ArfDAO and available on the Chrome Web Store. I designed and built the agent and its backend.",
           bullets: [
-            "Integrated with Arbitrum Sepolia and the COFHE service to support Shield/Unshield confidential transactions for WETH and WUSDC, keeping balances and transfers encrypted on-chain rather than just at rest.",
-            "Full self-custody feature set: send/receive, NFTs, a built-in DApp browser, WalletConnect support, and a transaction explorer, across Ethereum, Arbitrum, and Base.",
-            "Privacy-first by design: the wallet never collects, stores, or sells user data.",
-            "My role: the wallet's AI agent and backend systems.",
+            "Natural-language wallet control: users operated the wallet through 20 agent tools instead of menus.",
+            "Human-in-the-loop by design: the agent never acts on its own. Every action is shown as a proposal and runs only after the user explicitly confirms it.",
+            "Defended against prompt injection, with per-tool permission limits so the agent can't reach beyond its scope. Risky or out-of-scope requests are refused.",
+            "Self-hosted LLM: user data stays off third-party AI APIs, with an opt-in mode for users to bring their own server.",
+            "Backend: Cloudflare Workers with D1 and KV.",
           ],
         },
         {
-          tag: "Client Project",
-          description: "",
-          bullets: [
-            "End-to-end inventory, recipe, and sales tracking system for a real café: ingredient/product/recipe management, automatic stock deduction, supplier tracking.",
-            "Sales/revenue dashboard with date-range filtering (Chart.js).",
-            "Packaged as a standalone macOS app using pywebview.",
-          ],
-        },
-        {
-          tag: "Client Project",
-          description: "A custom website built for Mixapark.",
-          bullets: [],
-        },
-        {
-          tag: "University Project",
-          description: "A reservation system for laser tag venues, built as a school project.",
-          bullets: [],
-        },
-        {
-          tag: "Client Project",
+          id: "aida",
+          title: "AIDA: Self-Hosted AI Pentesting Agent",
+          tag: "In development",
           description:
-            "A customer-facing game launcher for a VR arcade business, built for a client running VR sessions for customers.",
-          bullets: [],
+            "Ran AIDA, an open-source autonomous pentesting agent, fully on my own hardware with a local LLM instead of a cloud API. No data leaves the lab, and the agent can only reach the targets I allow.",
+          bullets: [
+            "Isolated lab: the agent runs in Docker on a Raspberry Pi 5, and LLM inference runs on a MacBook (Ollama). The two are linked only through a physical switch. DVWA serves as the target.",
+            "Containment: iptables rules lock the pentest container to the target alone, with no internet access. A firewall restricts the LLM port to the Pi, and SSH is key-only.",
+            "Made a local model drive a Claude-native agent: bridged AIDA's Claude Code driver to Ollama through a LiteLLM proxy. Traced broken tool calls to a provider-prefix bug and missing thinking support. After the fix, qwen3:14b ran real MCP tools (e.g. nmap scans) with no hallucinated parameters.",
+          ],
         },
       ],
+      otherWork: {
+        eyebrow: "Other work",
+        note: "Freelance and client projects",
+        items: [
+          {
+            name: "Flaneur Bakes",
+            description:
+              "Inventory, recipe and sales system for a working café (Flask, SQLite, desktop app).",
+            stack: "",
+            links: [{ label: "GitHub", url: "https://github.com/mustafag63/Flaneur-Stok_Takibi" }],
+          },
+          {
+            name: "Lazer POS",
+            description:
+              "An offline-first point-of-sale system for a laser tag and PS5 lounge venue, running on a single touchscreen PC. It handles sales, split payments, refunds, PS5 lounge sessions, and thermal receipts with QR codes. Sales records can't be deleted, every critical action goes to an audit log, and admin access requires PIN re-authentication.",
+            stack: "FastAPI · SQLite · React · TypeScript",
+            links: [],
+          },
+        ],
+      },
     },
     contact: {
       eyebrow: "Contact",
-      lead: "The fastest way to reach me is email. I'm also reachable on the below.",
+      lead: "Email is the fastest way to reach me. I'm also on the platforms below.",
       emailLabel: "Email",
       linkedinLabel: "LinkedIn",
       githubLabel: "GitHub",
@@ -513,16 +535,24 @@ const content = {
   },
 };
 
-// Merge the language-agnostic project metadata (id, tagType, stack) with the
-// per-language title/tag/description/bullets living in each locale's projects.list.
+// Merge the language-agnostic project metadata (id, wip, stack, links) with
+// the localized fields from each locale's projects.list, matched by id.
+// Until a locale has an entry for an id, the English entry is used.
 export function getProjects(lang) {
-  const localized = content[lang].projects.list;
-  return projectsBase.map((base, i) => ({
-    ...base,
-    tag: localized[i].tag,
-    description: localized[i].description,
-    bullets: localized[i].bullets,
-  }));
+  const byId = (list) => Object.fromEntries((list || []).map((p) => [p.id, p]));
+  const localized = byId(content[lang].projects.list);
+  const fallback = byId(content.en.projects.list);
+  return projectsBase.map((base) => {
+    const loc = localized[base.id] || fallback[base.id];
+    return {
+      ...base,
+      title: loc.title,
+      tag: loc.tag,
+      description: loc.description,
+      bullets: loc.bullets,
+      note: loc.note || "",
+    };
+  });
 }
 
 export default content;
