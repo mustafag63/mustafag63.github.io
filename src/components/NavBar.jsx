@@ -40,7 +40,6 @@ function LangSwitcher() {
             type="button"
             onClick={() => setLang(code)}
             aria-pressed={lang === code}
-            aria-label={name}
             title={name}
             lang={code}
             className={`py-1 transition-colors ${
@@ -48,6 +47,7 @@ function LangSwitcher() {
             }`}
           >
             {label}
+            <span className="sr-only"> {name}</span>
           </button>
         </span>
       ))}
