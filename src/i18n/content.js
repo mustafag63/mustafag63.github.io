@@ -256,7 +256,7 @@ const content = {
       ],
     },
     focus: {
-      eyebrow: "Axes",
+      eyebrow: "Domaines",
       items: [
         {
           title: "Agents LLM pour la sécurité",
@@ -585,7 +585,7 @@ const content = {
           bullets: [
             "İzole laboratuvar: ajan bir Raspberry Pi 5 üzerinde Docker'da, LLM çıkarımı ise bir MacBook'ta (Ollama) çalışıyor. İkisi yalnızca fiziksel bir switch üzerinden bağlı. Hedef olarak DVWA kullanılıyor.",
             "Sınırlama: iptables kuralları pentest konteynerini yalnızca hedefe kilitliyor, internet erişimi yok. Bir güvenlik duvarı LLM portunu yalnızca Pi'ye açıyor ve SSH yalnızca anahtarla çalışıyor.",
-            "Yerel bir modelin Claude için tasarlanmış bir ajanı yönetmesini sağladım: AIDA'nın Claude Code sürücüsünü bir LiteLLM proxy'si üzerinden Ollama'ya bağladım. Bozuk araç çağrılarının kaynağını bir sağlayıcı öneki hatasına ve eksik thinking desteğine kadar izledim. Düzeltmeden sonra qwen3:14b, gerçek MCP araçlarını (ör. nmap taramaları) uydurma parametre olmadan çalıştırdı.",
+            "Yerel modeli Claude tabanlı ajana bağladım: AIDA'nın Claude Code sürücüsünü bir LiteLLM proxy'si üzerinden Ollama'ya bağladım. Bozuk araç çağrılarının kaynağını bir sağlayıcı öneki hatasına ve eksik thinking desteğine kadar izledim. Düzeltmeden sonra qwen3:14b, gerçek MCP araçlarını (ör. nmap taramaları) uydurma parametre olmadan çalıştırdı.",
           ],
         },
       ],
